@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeathAngel Security — Cybersecurity Services</title>
+<meta name="description" content="Professional cybersecurity services including vulnerability assessments, penetration testing, code audits, and security consulting. Las Vegas, NV.">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface2: #1a1a28;
+  --border: #2a2a3d;
+  --accent: #00ff88;
+  --accent2: #00cc6a;
+  --accent-glow: rgba(0,255,136,0.15);
+  --red: #ff3344;
+  --gold: #ffd700;
+  --text: #e8e8f0;
+  --text-dim: #8888a0;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Outfit', sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; overflow-x: hidden; }
+body::before { content:''; position:fixed; top:0; left:0; right:0; bottom:0; background-image: linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px); background-size: 60px 60px; pointer-events:none; z-index:0; }
+
+nav { position:fixed; top:0; left:0; right:0; background:rgba(10,10,15,0.92); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; z-index:100; }
+.logo { font-family:var(--mono); font-weight:700; font-size:1.1rem; color:var(--accent); letter-spacing:0.05em; }
+.logo span { color:var(--text-dim); }
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a { color:var(--text-dim); text-decoration:none; font-size:0.9rem; transition:color 0.3s; }
+.nav-links a:hover { color:var(--accent); }
+
+section { position:relative; z-index:1; padding:6rem 2rem; max-width:1100px; margin:0 auto; }
+
+.hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding-top:8rem; }
+.hero-tag { font-family:var(--mono); font-size:0.85rem; color:var(--accent); margin-bottom:1.5rem; opacity:0; animation:fadeUp 0.6s 0.2s forwards; }
+.hero h1 { font-size:clamp(2.5rem,6vw,4.5rem); font-weight:800; line-height:1.1; margin-bottom:1.5rem; opacity:0; animation:fadeUp 0.6s 0.4s forwards; }
+.hero h1 .highlight { color:var(--accent); }
+.hero-sub { font-size:1.15rem; color:var(--text-dim); max-width:560px; margin-bottom:2.5rem; font-weight:300; opacity:0; animation:fadeUp 0.6s 0.6s forwards; }
+.hero-cta { display:flex; gap:1rem; flex-wrap:wrap; opacity:0; animation:fadeUp 0.6s 0.8s forwards; }
+.btn { display:inline-block; padding:0.85rem 2rem; border-radius:6px; font-family:var(--sans); font-weight:600; font-size:0.95rem; text-decoration:none; transition:all 0.3s; cursor:pointer; border:none; }
+.btn-primary { background:var(--accent); color:var(--bg); }
+.btn-primary:hover { background:var(--accent2); box-shadow:0 0 30px var(--accent-glow); }
+.btn-outline { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+.btn-outline:hover { background:var(--accent-glow); }
+
+.section-tag { font-family:var(--mono); font-size:0.8rem; color:var(--accent); margin-bottom:0.75rem; letter-spacing:0.1em; text-transform:uppercase; }
+.section-title { font-size:clamp(1.8rem,4vw,2.8rem); font-weight:700; margin-bottom:1rem; }
+.section-desc { color:var(--text-dim); max-width:600px; margin-bottom:3rem; font-weight:300; }
+
+.services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem; }
+.service-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:2rem; transition:all 0.3s; position:relative; overflow:hidden; }
+.service-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--accent),transparent); opacity:0; transition:opacity 0.3s; }
+.service-card:hover { border-color:rgba(0,255,136,0.3); transform:translateY(-4px); box-shadow:0 8px 40px rgba(0,0,0,0.4); }
+.service-card:hover::before { opacity:1; }
+.service-icon { font-family:var(--mono); font-size:1.5rem; color:var(--accent); margin-bottom:1rem; }
+.service-card h3 { font-size:1.15rem; font-weight:600; margin-bottom:0.75rem; }
+.service-card p { color:var(--text-dim); font-size:0.9rem; line-height:1.7; font-weight:300; }
+.service-price { margin-top:1.25rem; font-family:var(--mono); font-size:0.85rem; color:var(--accent); }
+
+.tiers-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+.tier-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:2.5rem 2rem; text-align:center; transition:all 0.3s; position:relative; }
+.tier-card.featured { border-color:var(--accent); box-shadow:0 0 40px var(--accent-glow); }
+.tier-card.featured::after { content:'MOST POPULAR'; position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--accent); color:var(--bg); font-size:0.7rem; font-weight:700; padding:4px 16px; border-radius:20px; font-family:var(--mono); letter-spacing:0.05em; }
+.tier-card:hover { transform:translateY(-4px); }
+.tier-name { font-family:var(--mono); font-size:0.85rem; color:var(--accent); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.5rem; }
+.tier-price { font-size:2.5rem; font-weight:800; margin-bottom:0.25rem; }
+.tier-price span { font-size:1rem; font-weight:300; color:var(--text-dim); }
+.tier-desc { color:var(--text-dim); font-size:0.9rem; margin-bottom:2rem; font-weight:300; }
+.tier-features { list-style:none; text-align:left; margin-bottom:2rem; }
+.tier-features li { padding:0.5rem 0; font-size:0.9rem; color:var(--text-dim); border-bottom:1px solid rgba(42,42,61,0.5); }
+.tier-features li::before { content:'✓ '; color:var(--accent); font-weight:700; }
+.tier-cta { display:inline-block; width:100%; }
+
+.resources-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.5rem; }
+.resource-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.75rem; transition:all 0.3s; }
+.resource-card:hover { border-color:rgba(0,255,136,0.3); transform:translateY(-2px); }
+.resource-type { font-family:var(--mono); font-size:0.7rem; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.5rem; }
+.resource-card h3 { font-size:1.05rem; margin-bottom:0.5rem; }
+.resource-card p { color:var(--text-dim); font-size:0.85rem; font-weight:300; margin-bottom:1rem; line-height:1.6; }
+.resource-price { font-family:var(--mono); color:var(--accent); font-size:0.9rem; font-weight:700; }
+
+.about-content { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+.about-text p { color:var(--text-dim); margin-bottom:1.25rem; font-weight:300; line-height:1.8; }
+.tools-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; }
+.tool-tag { font-family:var(--mono); font-size:0.8rem; color:var(--text-dim); background:var(--surface); border:1px solid var(--border); padding:0.5rem 0.75rem; border-radius:6px; text-align:center; }
+
+.process-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:2rem; margin-top:2rem; }
+.step { text-align:center; padding:2rem 1rem; }
+.step-num { font-family:var(--mono); font-size:2.5rem; font-weight:700; color:var(--accent); opacity:0.3; margin-bottom:1rem; }
+.step h3 { font-size:1.05rem; margin-bottom:0.5rem; }
+.step p { color:var(--text-dim); font-size:0.85rem; font-weight:300; }
+
+.contact-box { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:3rem; max-width:600px; }
+.contact-item { display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem; }
+.contact-label { font-family:var(--mono); font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.1em; }
+.contact-value { font-size:1.1rem; }
+.contact-value a { color:var(--accent); text-decoration:none; }
+.contact-value a:hover { text-decoration:underline; }
+
+.terminal-block { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:1.5rem; font-family:var(--mono); font-size:0.85rem; color:var(--text-dim); margin:2rem 0; }
+.terminal-block::before { content:'$ '; color:var(--accent); }
+
+footer { position:relative; z-index:1; border-top:1px solid var(--border); padding:2rem; text-align:center; color:var(--text-dim); font-size:0.8rem; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+@media (max-width:768px) {
+nav{padding:1rem} .nav-links{gap:1rem} .nav-links a{font-size:0.8rem}
+section{padding:4rem 1.25rem} .about-content{grid-template-columns:1fr;gap:2rem}
+.hero{padding-top:6rem} .contact-box{padding:2rem} .tiers-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">DEATHANGEL<span>.security</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">// cybersecurity services — las vegas, nv</div>
+  <h1>Find the vulnerabilities<br>before <span class="highlight">they</span> do.</h1>
+  <p class="hero-sub">Professional security assessments, penetration testing, and code audits for businesses that take their security seriously.</p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn btn-primary">Get a Free Consultation</a>
+    <a href="#pricing" class="btn btn-outline">View Packages</a>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-tag">// services</div>
+  <h2 class="section-title">What I do.</h2>
+  <p class="section-desc">Targeted security services for web applications, APIs, and infrastructure. Every engagement ends with a clear, actionable report.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">[01]</div>
+      <h3>Vulnerability Assessment</h3>
+      <p>Comprehensive scanning and manual testing of your web applications and infrastructure. Prioritized findings with severity ratings and step-by-step remediation guidance your team can act on immediately.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">[02]</div>
+      <h3>Penetration Testing</h3>
+      <p>Simulated real-world attacks against your systems. I think like an attacker — testing authentication flows, business logic, and API endpoints — so you can defend like a professional.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">[03]</div>
+      <h3>Secure Code Review</h3>
+      <p>Line-by-line security analysis of your source code. Injection points, hardcoded secrets, dependency vulnerabilities, and authentication flaws — found before they reach production.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">[04]</div>
+      <h3>API Security Testing</h3>
+      <p>Deep testing of REST and GraphQL APIs for authorization bypasses, IDOR vulnerabilities, injection attacks, rate limiting gaps, and data exposure in responses.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">[05]</div>
+      <h3>Security Consulting</h3>
+      <p>One-on-one guidance for startups and small businesses. Build your security posture from scratch with plain-English recommendations and a prioritized action plan.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">[06]</div>
+      <h3>AI/LLM Security Audit</h3>
+      <p>Security review of AI-integrated applications, MCP servers, and LLM pipelines. Prompt injection testing, data leakage analysis, and agent governance assessment.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="section-tag">// packages</div>
+  <h2 class="section-title">Transparent pricing.</h2>
+  <p class="section-desc">Choose the package that fits your needs. Every tier includes a professional report with actionable findings.</p>
+  <div class="tiers-grid">
+    <div class="tier-card">
+      <div class="tier-name">Recon</div>
+      <div class="tier-price">$125<span> flat</span></div>
+      <div class="tier-desc">Quick security health check</div>
+      <ul class="tier-features">
+        <li>Automated vulnerability scan</li>
+        <li>Top 10 critical findings report</li>
+        <li>Risk severity ratings (Critical/High/Medium/Low)</li>
+        <li>Basic remediation guidance</li>
+        <li>1 target (website or API)</li>
+        <li>Delivered in 24-48 hours</li>
+      </ul>
+      <a href="#contact" class="btn btn-outline tier-cta">Get Started</a>
+    </div>
+
+    <div class="tier-card featured">
+      <div class="tier-name">Strike</div>
+      <div class="tier-price">$450<span> flat</span></div>
+      <div class="tier-desc">Full vulnerability assessment</div>
+      <ul class="tier-features">
+        <li>Everything in Recon</li>
+        <li>Manual testing of auth flows and business logic</li>
+        <li>API endpoint security review</li>
+        <li>Detailed remediation with code examples</li>
+        <li>Up to 3 targets</li>
+        <li>Executive summary for non-technical stakeholders</li>
+        <li>Delivered in 3-5 business days</li>
+        <li>30-day follow-up verification included</li>
+      </ul>
+      <a href="#contact" class="btn btn-primary tier-cta">Get Started</a>
+    </div>
+
+    <div class="tier-card">
+      <div class="tier-name">Siege</div>
+      <div class="tier-price">Custom</div>
+      <div class="tier-desc">Scoped engagements for complex needs</div>
+      <ul class="tier-features">
+        <li>Everything in Strike, scaled to your scope</li>
+        <li>Multi-system security assessments</li>
+        <li>Comprehensive source code security review</li>
+        <li>AI/LLM application security audits</li>
+        <li>Custom timelines for larger codebases</li>
+        <li>Extended remediation support</li>
+        <li>Direct access throughout engagement</li>
+        <li>Scoped and priced after consultation</li>
+      </ul>
+      <a href="#contact" class="btn btn-outline tier-cta">Contact for Scoping</a>
+    </div>
+  </div>
+</section>
+
+<section id="resources">
+  <div class="section-tag">// resources</div>
+  <h2 class="section-title">Security resources.</h2>
+  <p class="section-desc">Self-service tools and guides for teams that want to improve their security posture on their own schedule.</p>
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="resource-type">Checklist</div>
+      <h3>Web App Security Audit Checklist</h3>
+      <p>50-point checklist covering OWASP Top 10, authentication, session management, input validation, and API security. The same checklist I use on client engagements.</p>
+      <div class="resource-price">$19</div>
+    </div>
+
+    <div class="resource-card">
+      <div class="resource-type">Template Pack</div>
+      <h3>Security Assessment Report Template</h3>
+      <p>Professional report template with finding cards, severity ratings, executive summary section, and remediation tracking. Plug in your results, deliver to clients.</p>
+      <div class="resource-price">$39</div>
+    </div>
+
+    <div class="resource-card">
+      <div class="resource-type">Guide</div>
+      <h3>AI/LLM Security Testing Guide</h3>
+      <p>How to test AI-integrated applications for prompt injection, data leakage, and agent manipulation. Covers MCP servers, RAG pipelines, and chatbot interfaces.</p>
+      <div class="resource-price">$29</div>
+    </div>
+
+    <div class="resource-card">
+      <div class="resource-type">Starter Kit</div>
+      <h3>Freelance Security Consultant Starter Kit</h3>
+      <p>Everything you need to launch a cybersecurity freelance practice: proposal templates, engagement letter templates, pricing frameworks, and client communication scripts.</p>
+      <div class="resource-price">$49</div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:2.5rem;">
+    <a href="https://deathangelsecurity.gumroad.com" target="_blank" class="btn btn-outline">Browse All Resources on Gumroad →</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-tag">// about</div>
+  <h2 class="section-title">Who I am.</h2>
+  <div class="about-content">
+    <div class="about-text">
+      <p>I'm Jesus Sandoval, founder of DeathAngel Security, based in Las Vegas, Nevada. I specialize in finding security vulnerabilities in web applications, APIs, and AI-integrated systems before malicious actors do.</p>
+      <p>I'm an active bug bounty hunter on HackerOne and maintain a security-first approach to everything I build and test. My focus is on delivering clear, actionable findings — not checkbox compliance reports that collect dust.</p>
+      <p>Every client gets direct access to me throughout the engagement. No account managers, no ticket queues, no runaround. You talk to the person doing the work.</p>
+    </div>
+    <div>
+      <h3 style="font-size:1rem; margin-bottom:1rem; color:var(--text-dim);">Toolkit</h3>
+      <div class="tools-grid">
+        <div class="tool-tag">Burp Suite</div>
+        <div class="tool-tag">Semgrep</div>
+        <div class="tool-tag">Nuclei</div>
+        <div class="tool-tag">GitLeaks</div>
+        <div class="tool-tag">TruffleHog</div>
+        <div class="tool-tag">Trivy</div>
+        <div class="tool-tag">OWASP ZAP</div>
+        <div class="tool-tag">Nmap</div>
+        <div class="tool-tag">Grype</div>
+        <div class="tool-tag">Hadolint</div>
+        <div class="tool-tag">Checkov</div>
+        <div class="tool-tag">pip-audit</div>
+      </div>
+      <div class="terminal-block" style="margin-top:2rem;">deathangel_sec — active on HackerOne, Bugcrowd, Intigriti</div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="section-tag">// process</div>
+  <h2 class="section-title">How it works.</h2>
+  <p class="section-desc">Simple, fast, and transparent. Most engagements complete within a week.</p>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Scope</h3>
+      <p>Free 15-minute call. We define what's in scope, agree on timeline and price. No surprises.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Test</h3>
+      <p>Automated scanning plus manual testing. I look for what scanners miss — logic flaws, auth bypasses, business-layer vulnerabilities.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Report</h3>
+      <p>Professional findings document with severity ratings, proof-of-concept, and specific remediation steps your dev team can act on.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3>Support</h3>
+      <p>Questions after delivery? I'm here. Fixes verified at no extra charge within 30 days.</p>
+    </div>
+  </div>
+</section>
+
+<section id="sample">
+  <div class="section-tag">// sample</div>
+  <h2 class="section-title">What you get.</h2>
+  <p class="section-desc">Every engagement delivers a professional security assessment report. Here's what one looks like.</p>
+  <div style="background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:2.5rem; max-width:700px;">
+    <div style="font-family:var(--mono); font-size:0.75rem; color:var(--accent); margin-bottom:1rem; letter-spacing:0.1em;">SAMPLE REPORT PREVIEW</div>
+    <h3 style="margin-bottom:0.5rem;">Security Assessment Report — [Client Name]</h3>
+    <p style="color:var(--text-dim); font-size:0.9rem; margin-bottom:1.5rem;">15-20 pages covering executive summary, methodology, detailed findings with severity ratings, proof-of-concept screenshots, and step-by-step remediation guidance.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
+      <div style="background:var(--surface2); border-radius:8px; padding:1rem; text-align:center;">
+        <div style="font-family:var(--mono); font-size:2rem; font-weight:700; color:var(--red);">3</div>
+        <div style="font-size:0.8rem; color:var(--text-dim);">Critical Findings</div>
+      </div>
+      <div style="background:var(--surface2); border-radius:8px; padding:1rem; text-align:center;">
+        <div style="font-family:var(--mono); font-size:2rem; font-weight:700; color:#ff8844;">7</div>
+        <div style="font-size:0.8rem; color:var(--text-dim);">High/Medium Findings</div>
+      </div>
+    </div>
+    <div style="font-family:var(--mono); font-size:0.8rem; color:var(--text-dim); background:var(--bg); border-radius:8px; padding:1rem; margin-bottom:1.5rem;">
+      <div style="color:var(--red); margin-bottom:0.5rem;">FINDING DA-2026-001 — Critical</div>
+      <div style="margin-bottom:0.5rem;">SQL Injection in /api/v2/users endpoint</div>
+      <div style="color:var(--accent);">Impact: Full database access, user credential exposure</div>
+      <div style="margin-top:0.5rem;">Remediation: Parameterized queries, input validation...</div>
+    </div>
+    <a href="#contact" class="btn btn-outline" style="width:100%; text-align:center; display:inline-block;">Request a Sample Report</a>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-tag">// contact</div>
+  <h2 class="section-title">Let's talk.</h2>
+  <p class="section-desc">Ready to find out what's vulnerable? Reach out for a free initial consultation.</p>
+  <div class="contact-box">
+    <div class="contact-item">
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value"><a href="mailto:jesussanlv@icloud.com">jesussanlv@icloud.com</a></div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div>
+        <div class="contact-label">HackerOne</div>
+        <div class="contact-value"><a href="https://hackerone.com/deathangel_sec" target="_blank">hackerone.com/deathangel_sec</a></div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div>
+        <div class="contact-label">Fiverr</div>
+        <div class="contact-value"><a href="https://www.fiverr.com/deathangel_sec" target="_blank">fiverr.com/deathangel_sec</a></div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div>
+        <div class="contact-label">Upwork</div>
+        <div class="contact-value"><a href="https://www.upwork.com/freelancers/~deathangelsec" target="_blank">View Upwork Profile</a></div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div>
+        <div class="contact-label">Contra</div>
+        <div class="contact-value"><a href="https://contra.com/jesus_sandoval" target="_blank">contra.com/jesus_sandoval</a></div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-value"><a href="https://linkedin.com/in/jesus-sandoval" target="_blank">Connect on LinkedIn</a></div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div>
+        <div class="contact-label">Location</div>
+        <div class="contact-value">Las Vegas, NV — Available Worldwide (Remote)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 DeathAngel Security — Jesus Antonio Sandoval — Las Vegas, NV</p>
+</footer>
+
+<!-- Generated: April 22, 2026 PT — ARISE OS -->
+</body>
+</html>
